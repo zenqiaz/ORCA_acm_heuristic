@@ -1,0 +1,58 @@
+# ── Secrets (CRITICAL — these hold a live OpenAI API key) ──────────────────
+.env
+.env.lab
+.env.*
+*.key
+*.pem
+# allow templates if you ever add them
+!.env.example
+!.env.sample
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# ── Run artifacts / scratch ───────────────────────────────────────────────
+# bulk run logs and ad-hoc scan outputs are regenerable; keep them out of git.
+*.log
+scan_*_result.json
+run_log_*.json
+logs_archive/
+
+# ── ORCA local artifacts (ORCA runs in the pod, but guard against pulls) ───
+*.gbw
+*.engrad
+*.densities
+*.densitiesinfo
+*.hostnames
+*.tmp
+*_property.txt
+
+# ── Generated slides (regenerate from the .md via slides/build_slides.py) ──
+slides/*.pptx
+
+# ── OS / editor cruft ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
